@@ -1,0 +1,135 @@
+---
+import '../styles/global.css';
+import Head from '../components/Head.astro';
+import Footer from '../components/Footer.astro';
+import SlateNav from '../components/SlateNav.astro';
+import SteeringCard from '../components/SteeringCard.astro';
+import BranchRoleSlate from '../components/BranchRoleSlate.astro';
+
+const steeringCandidates = [
+  { name: "Robert Espinosa", image: "/pngs/robert.png", role: "Co-Chair" },
+  { name: "Brynn D", image: "/pngs/brynn.png", role: "Treasurer" },
+  { name: "Marina W", image: "/pngs/marina.png", role: "Campaigns Coordinator" },
+  { name: "Sophia C", image: "/pngs/sophia.png", role: "Citywide Socialists in Office Coordinator" },
+  { name: "Khalil S", image: "/pngs/khalil.png", role: "Flabush Steering Representative" },
+];
+
+const navLinks = [
+  { name: 'Citywide (Steering)', id: 'steering' },
+  { name: 'Bronx/Upper Manhattan', id: 'bum' },
+  { name: 'Central Brooklyn', id: 'cbk' },
+  { name: 'Lower Manhattan', id: 'lowman' },
+  { name: 'North Brooklyn', id: 'nbk' },
+  { name: 'South Brooklyn', id: 'sbk' },
+  { name: 'Flatbush', id: 'flatbush' },
+  { name: 'Queens', id: 'queens' },
+];
+
+const bumSlate = [
+  { title: "Organizing Committee (OC)", names: ["Ashley L", "Mario N"] },
+  { title: "OC / CLC Delegate", names: ["Sam W"] },
+  { title: "CLC Delegate", names: ["Rafael M-R", "Eric NP", "Curtis R"] },
+]
+
+const lowmanSlate = [
+  { title: "Organizing Committee (OC)", names: ["Ian M"] },
+  { title: "OC / CLC Delegate", names: ["Dean P", "Martina C"] },
+  { title: "CLC Delegate", names: ["Eve K", "Mina F"] },
+];
+
+
+const cbkSlate = [
+  { title: "Organizing Committee (OC)", names: ["Stephanie L", "Cody S", "Cass R"] },
+  { title: "OC / CLC Delegate", names: ["Jack T", "Zack M", "Blessie R", "Kate W", "Gray M", "Michael S"] },
+  { title: "CLC Delegate", names: ["Isaac KD", "Maya M", "Nikhil S"] },
+];
+
+const nbkSlate = [
+  { title: "Organizing Committee (OC)", names: ["Jen E", "Nicholas G"] },
+  { title: "OC / CLC Delegate", names: ["Tyler S", "Maile K", "Alan “Albo” G"] },
+  { title: "CLC Delegate", names: ["Aaron H", "Mac P", "Ben L", "Christian L"] },
+];
+
+
+const sbkSlate = [
+  { title: "Organizing Committee (OC)", names: ["Alex R"] },
+  { title: "OC / CLC Delegate", names: ["Jess L"] },
+  { title: "CLC Delegate", names: ["Natalie B"] },
+];
+
+const flatbushSlate = [
+  { title: "Steering Representative", names: ["Khalil S"] },
+  { title: "OC / CLC Delegate", names: ["Herman B"] },
+];
+
+const queensSlate = [
+  { title: "Organizing Committee (OC)", names: ["Lexie F", "Sajid S", "Joshua M"] },
+  { title: "OC / CLC Delegate", names: ["Trevor S", "Gant R", "Ari S"] },
+  { title: "CLC Delegate", names: ["Lexie C", "Aastha U", "Eric W", "Julian M"] },
+];
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <Head title="World to Win | Leadership Elections Slate" />
+  <body class="bg-w2w-dark text-w2w-muted antialiased font-sans min-h-screen flex flex-col">
+    <main class="flex-grow px-6 md:px-16 py-20 w-full">
+      <div class="max-w-7xl mx-auto">
+        
+        <h1 class="text-5xl md:text-6xl font-black text-w2w-muted mb-8 uppercase">
+          Leadership Elections Slate
+        </h1>
+
+        <SlateNav branches={navLinks} />
+
+        <section id="steering" class="py-12 border-b border-w2w-muted/20 scroll-mt-24">
+          <div class="mb-8 group">
+            <div class="flex items-center gap-4">
+              <h2 class="text-3xl md:text-4xl font-black text-w2w-muted uppercase tracking-tight">
+                Citywide (Steering)
+              </h2>
+              <button 
+                id="copy-btn-steering"
+                onclick="copyLink('steering')"
+                class="opacity-0 group-hover:opacity-100 transition-opacity text-w2w-muted hover:text-w2w-red text-2xl font-black leading-none cursor-pointer"
+              >
+                #
+              </button>
+            </div>
+            <div class="w-24 h-1.5 bg-gradient-to-r from-w2w-red to-w2w-coral mt-3"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {steeringCandidates.map((c) => (
+              <SteeringCard name={c.name} image={c.image} role={c.role} />
+            ))}
+          </div>
+        </section>
+
+        <BranchRoleSlate id="bum" branchName="Bronx/Upper Manhattan" groups={bumSlate} />
+        <BranchRoleSlate id="cbk" branchName="Central Brooklyn" groups={cbkSlate} />
+        <BranchRoleSlate id="flatbush" branchName="Flatbush" groups={flatbushSlate} />
+        <BranchRoleSlate id="lowman" branchName="Lower Manhattan" groups={lowmanSlate} />
+        <BranchRoleSlate id="nbk" branchName="North Brooklyn" groups={nbkSlate} />
+        <BranchRoleSlate id="queens" branchName="Queens" groups={queensSlate} />
+        <BranchRoleSlate id="sbk" branchName="South Brooklyn" groups={sbkSlate} />
+
+      </div>
+    </main>
+    <Footer />
+
+    <script is:inline>
+      function copyLink(id) {
+        const url = `${window.location.origin}${window.location.pathname}#${id}`;
+        navigator.clipboard.writeText(url).then(() => {
+          const btn = document.getElementById(`copy-btn-${id}`);
+          if (btn) {
+            const originalText = btn.innerText;
+            btn.innerText = 'Copied!';
+            setTimeout(() => { btn.innerText = originalText; }, 1500);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

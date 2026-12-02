@@ -1,0 +1,69 @@
+---
+export interface RoleGroup {
+  title: string; 
+  names: string[];
+}
+
+export interface Props {
+  branchName: string;
+  id: string;
+  groups: RoleGroup[];
+}
+
+const { branchName, id, groups } = Astro.props;
+---
+
+<section class="py-12 border-b border-w2w-muted/20 last:border-b-0">
+  
+  <div class="mb-10 group">
+    <div class="flex items-center gap-4">
+      <h3 id={id} class="text-3xl md:text-4xl font-black text-w2w-muted uppercase tracking-tight scroll-mt-24">
+        {branchName}
+      </h3>
+      <button 
+        id={`copy-btn-${id}`}
+        onclick={`copyLink('${id}')`}
+        class="opacity-0 group-hover:opacity-100 transition-opacity text-w2w-muted hover:text-w2w-red text-2xl font-black leading-none cursor-pointer"
+        aria-label="Copy link to this slate"
+      >
+        #
+      </button>
+    </div>
+    <div class="w-24 h-1.5 bg-w2w-red mt-3"></div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+    {groups.map((group) => (
+      <div class="flex flex-col">
+        
+        <h4 class="text-xl font-black text-w2w-muted uppercase mb-4 border-l-4 border-w2w-red pl-3">
+          {group.title}
+        </h4>
+        
+        <ul class="space-y-2 list-none p-0 m-0">
+          {group.names.map((name) => (
+            <li class="text-lg font-black text-w2w-muted hover:text-w2w-red transition-colors">
+              {name}
+            </li>
+          ))}
+        </ul>
+
+      </div>
+    ))}
+  </div>
+
+</section>
+
+<script is:inline>
+  function copyLink(id) {
+    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    navigator.clipboard.writeText(url).then(() => {
+      const btn = document.getElementById(`copy-btn-${id}`);
+      if (btn) {
+        const originalText = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => { btn.innerText = originalText; }, 1500);
+      }
+    });
+  }
+</script>

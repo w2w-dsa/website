@@ -1,0 +1,24 @@
+---
+export interface Props {
+  name: string;
+  image: string;
+  role?: string; 
+}
+const { name, image, role } = Astro.props;
+---
+
+<div class="border-2 border-w2w-muted/20 bg-w2w-dark/50 p-4 flex flex-col group hover:border-w2w-red transition-colors">
+  <div class="overflow-hidden mb-4">
+    <img 
+      src={image} 
+      alt={name} 
+      class="w-full aspect-[4/5] object-cover border-2 border-w2w-coral group-hover:grayscale transition-all duration-300" 
+    />
+  </div>
+  <div class="mt-auto">
+    {role && <span class="text-sm font-bold text-w2w-red uppercase tracking-wider">{role}</span>}
+    <h3 class="text-2xl md:text-3xl font-black text-w2w-muted uppercase leading-tight mt-1">
+      {name}
+    </h3>
+  </div>
+</div>
